@@ -2126,8 +2126,8 @@ class Langfuse:
             timestamp = timestamp.replace(tzinfo=timezone.utc)
 
         try:
-            # The model turned bools and ints into floats (True -> 1.0); keep that.
-            if isinstance(value, (bool, int)):
+            # Match the request model's float coercion without changing text scores.
+            if not isinstance(value, str):
                 value = float(value)
 
             score = {

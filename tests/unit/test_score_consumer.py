@@ -7,6 +7,7 @@ import sys
 import threading
 import time
 from datetime import datetime, timezone
+from decimal import Decimal
 from queue import Queue
 from typing import Any, Callable, Dict, List, Sequence
 
@@ -757,6 +758,8 @@ def test_create_score_payload_matches_request_model_serialization(client_factory
             comment="fine",
         ),
         dict(name="int-value", value=1, trace_id="a" * 32),
+        dict(name="decimal-value", value=Decimal("0.75"), trace_id="a" * 32),
+        dict(name="numeric-text", value="0.75", trace_id="a" * 32),
         dict(name="boolean", value=True, trace_id="a" * 32, data_type="BOOLEAN"),
         dict(
             name="categorical",
